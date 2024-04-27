@@ -1,4 +1,4 @@
-Before we start, you’ll need a basic understanding of variables, 2d lists, array indexing and loops to understand this tutorial.
+Before we start, you’ll need a basic understanding of variables, 2d lists, array indexing and loops to understand this tutorial. I also used python for this tutorial.
 
 <details>
 <summary>1. Generate noise map</summary>
