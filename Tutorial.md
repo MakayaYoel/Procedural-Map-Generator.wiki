@@ -65,7 +65,7 @@ def generate_noise_map(width: int, height: int, fill_percentage: int) -> list:
     return noise_map
 ```
 And, boom! Now we have a very ugly-looking noise map!<br>
-![Noise Map](https://i.ibb.co/fQD5Nty/Screenshot-1.png)
+![Noise Map](https://github.com/MakayaYoel/Procedural-Map-Generator/blob/main/assets/noise_map.png)
 </details>
 <details>
  <summary>2. Use cellular automaton (Counting neighbors)</summary>
@@ -73,9 +73,9 @@ And, boom! Now we have a very ugly-looking noise map!<br>
 Let’s clean up this map using a cellular automaton (_A cellular automaton is a method of arranging a grid of values into a more organized grid_).
 
 The cellular automaton we’re going to be using simply counts how many wall tiles are surrounding a specific tile. If the count is bigger than 4, that tile is going to turn into a wall tile, if the count is equal to or lower than 4, then that tile will become a floor tile. Here’s a demonstration.<br>
-![Empty Grid](https://i.ibb.co/M2KrVjs/empty-grid.jpg)<br>
+![Empty Grid](https://github.com/MakayaYoel/Procedural-Map-Generator/blob/main/assets/empty_grid.jpg)<br>
 This is a grid, the gray square in the middle is the tile we’re currently counting the surrounding wall tiles for. Now let’s give our gray square some neighbors (red is a wall tile, blue is a floor tile):<br>
-![Full Grid](https://i.ibb.co/DWXrZmB/griddd.jpg)<br><br>
+![Full Grid](https://github.com/MakayaYoel/Procedural-Map-Generator/blob/main/assets/colored_grid.jpg)<br><br>
 Based on the rules of this cellular automaton, this tile will turn into a floor tile, because there are 4 wall tiles (4 red squares) surrounding it. Now, let’s code this neighbor counting function, we’ll call this function ``get_neighbor_count()`` and it will accept 3 arguments: `x` and `y` (which represents the tile’s position in our 2d list), and `map`.
 
 We’ll now iterate over the neighbors of this x and y position, to do this, we’ll need two loops, one that goes through the y position above and below the current tile, so `y+1` and `y-1` (Because we’re working with a 2d list y+1 represents the y position below the current tile, while y-1 represents the position above the current tile. This is because of array indexing), and one that goes through the items besides the tile (because of the way our loops are nested, we'll also be able to go through the items diagonal to the current tile) : 
